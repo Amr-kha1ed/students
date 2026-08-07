@@ -1,0 +1,65 @@
+/* =================== ROLE SELECTOR =================== */
+.role-selector-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition);
+}
+
+.role-option:hover {
+  color: var(--text);
+}
+
+.role-option input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.role-option:has(input:checked) {
+  color: var(--text);
+}
+
+/* =================== PASSWORD FIELD =================== */
+.password-field {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+}
+
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--text-secondary);
+}
+
+.form-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+

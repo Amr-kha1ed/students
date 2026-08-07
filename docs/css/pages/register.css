@@ -1,0 +1,11 @@
+/* Register page uses shared auth layout, form and button styles.
+   No page-specific rules needed at this time. */
+
+/* Full Name and Student ID fields keep dir="rtl" for correct typing
+   direction, but their placeholder text should be left-aligned to
+   match the rest of the form. Only the placeholder is affected. */
+#fullName::placeholder,
+#facultyId::placeholder {
+  text-align: left;
+  direction: ltr;
+}

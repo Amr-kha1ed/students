@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details - Graduation Project Registration System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages/project-details.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <!-- Shared App Shell: Sidebar + Topbar (see js/components/layout.js) -->
+  <div id="app-shell" data-topbar-title="Project Details"></div>
+  <script src="../js/components/layout.js"></script>
+
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-breadcrumb">
+      <span>Home</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span class="crumb-muted">/ View Details</span>
+    </div>
+
+    <!-- No project state -->
+    <div id="no-project" class="hidden">
+      <div class="card">
+        <div class="card-body">
+          <div class="empty-state">
+            <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <h3>No Registered Projects</h3>
+            <p>You haven't registered a graduation project yet</p>
+            <a href="project-registration.html" class="btn btn-primary">Register New Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project details -->
+    <div id="project-content" class="hidden">
+      <div class="details-columns">
+        <!-- Left column -->
+        <div class="details-col">
+          <!-- Team Info -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Team Information</span></div>
+            <div class="card-body">
+              <div class="team-info-grid">
+                <div class="detail-item">
+                  <div class="detail-label">Academic Year</div>
+                  <div class="detail-value" id="d-year">-</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Department</div>
+                  <div class="detail-value" id="d-dept">-</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Program</div>
+                  <div class="detail-value" id="d-program">-</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Regulation</div>
+                  <div class="detail-value" id="d-regulation">-</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Supervisor Name</div>
+                  <div class="detail-value" id="d-supervisor">-</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Assistant Supervisor Name</div>
+                  <div class="detail-value" id="d-assistant-supervisor">-</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Leader -->
+          <div class="card">
+            <div class="card-header"><span class="card-title">Team Leader</span></div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Role/Specialization</th>
+                      <th>Phone Number</th>
+                      <th>Student ID</th>
+                    </tr>
+                  </thead>
+                  <tbody id="d-leader-row"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Members -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Team Members</span>
+              <span class="badge badge-primary" id="d-members-count">0</span>
+            </div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Role/Specialization</th>
+                      <th>Phone Number</th>
+                      <th>Student ID</th>
+                    </tr>
+                  </thead>
+                  <tbody id="d-members-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="details-col">
+          <div class="card details-col-fill">
+            <div class="card-header">
+              <span class="card-title">Project Information</span>
+              <span class="badge" id="project-status-badge">
+                <span class="status-dot"></span>
+                <span id="project-status-label">Pending Review</span>
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="detail-item section-mb-lg">
+                <div class="detail-label">Project Name (Arabic)</div>
+                <div class="detail-value" id="d-title-ar" dir="rtl">-</div>
+              </div>
+              <div class="detail-item section-mb-lg">
+                <div class="detail-label">Project Name (English)</div>
+                <div class="detail-value" id="d-title-en">-</div>
+              </div>
+              <div class="detail-item section-mb-lg">
+                <div class="detail-label">Project Idea</div>
+                <div class="detail-value" id="d-idea">-</div>
+              </div>
+              <div class="detail-item section-mb-lg">
+                <div class="detail-label">Problem Definition</div>
+                <div class="detail-value" id="d-problem">-</div>
+              </div>
+              <div class="detail-item section-mb-lg">
+                <div class="detail-label">Project Objectives</div>
+                <div class="detail-value" id="d-objectives">-</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Expected Contribution</div>
+                <div class="detail-value" id="d-contribution">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pd-back-row pd-back-row-center">
+        <a href="dashboard.html" class="btn btn-primary">
+          Back
+        </a>
+      </div>
+
+      <div class="page-footer-note">
+        <p>All rights reserved &copy; 2026</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="logout-modal">
+    <div class="modal">
+      <div class="modal-icon modal-icon-danger"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#DC2626" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+      <h3 class="modal-title">Logout</h3>
+      <p class="modal-body">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirm-logout">Logout</button>
+        <button class="btn btn-secondary" id="cancel-logout">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages/project-details.js"></script>
+</body>
+</html>
